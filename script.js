@@ -402,18 +402,40 @@ function initMobileNav() {
   const hamburger = document.getElementById('hamburger');
   const nav = document.getElementById('nav');
   if (!hamburger) return;
-  hamburger.addEventListener('click', () => {
-    hamburger.classList.toggle('open');
-    nav?.classList.toggle('mobile-open');
-    document.body.style.overflow = nav?.classList.contains('mobile-open') ? 'hidden' : '';
+
+  // Create nav overlay if not exists
+  let navOverlay = document.getElementById('navOverlay');
+  if (!navOverlay) {
+    navOverlay = document.createElement('div');
+    navOverlay.id = 'navOverlay';
+    navOverlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:1799;display:none;';
+    document.body.appendChild(navOverlay);
+  }
+
+  function openNav() {
+    hamburger.classList.add('open');
+    nav?.classList.add('mobile-open');
+    navOverlay.style.display = 'block';
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeNav() {
+    hamburger.classList.remove('open');
+    nav?.classList.remove('mobile-open');
+    navOverlay.style.display = 'none';
+    document.body.style.overflow = '';
+  }
+
+  hamburger.addEventListener('click', (e) => {
+    e.stopPropagation();
+    nav?.classList.contains('mobile-open') ? closeNav() : openNav();
   });
-  // Close on outside click
-  document.addEventListener('click', e => {
-    if (!hamburger.contains(e.target) && !nav?.contains(e.target)) {
-      hamburger.classList.remove('open');
-      nav?.classList.remove('mobile-open');
-      document.body.style.overflow = '';
-    }
+
+  navOverlay.addEventListener('click', closeNav);
+
+  // Close on nav link click
+  nav?.querySelectorAll('.nav-link').forEach(link => {
+    link.addEventListener('click', closeNav);
   });
 }
 
@@ -741,6 +763,20 @@ function initContactForm() {
    INIT ALL
    ============================================ */
 document.addEventListener('DOMContentLoaded', () => {
+  // Fix any element wider than viewport at runtime
+  const vw = document.documentElement.clientWidth;
+  document.querySelectorAll('*').forEach(el => {
+    const rect = el.getBoundingClientRect();
+    if (rect.right > vw + 1) {
+      const style = window.getComputedStyle(el);
+      const pos = style.position;
+      // Only clamp non-fixed/absolute positioned elements
+      if (pos !== 'fixed' && pos !== 'absolute') {
+        el.style.maxWidth = '100%';
+        el.style.overflowX = 'hidden';
+      }
+    }
+  });
   updateCartUI();
   updateWishlistCount();
   initHeaderScroll();
