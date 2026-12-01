@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shop - LuxeWood Premium Furniture</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- Announcement Bar -->
+  <div class="announcement-bar">
+    <p>🚚 Free Delivery on Orders Over Rs. 15,000 &nbsp;|&nbsp; Use Code: <strong>LUXE10</strong> for 10% Off</p>
+    <button class="close-announcement"><i class="fas fa-times"></i></button>
+  </div>
+
+  <!-- Header -->
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo"><i class="fas fa-couch"></i> LuxeWood</a>
+      <nav class="nav" id="nav">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="shop.html" class="nav-link active">Shop</a></li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn search-toggle" title="Search"><i class="fas fa-search"></i></button>
+        <a href="#" class="icon-btn" title="Wishlist"><i class="fas fa-heart"></i><span class="badge" id="wishlist-count">0</span></a>
+        <button class="icon-btn cart-toggle" title="Cart"><i class="fas fa-shopping-cart"></i><span class="badge" id="cart-count">0</span></button>
+        <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+    <div class="search-overlay" id="searchOverlay">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search for furniture, decor…" />
+        <button id="searchBtn"><i class="fas fa-search"></i></button>
+        <button class="close-search" id="closeSearch"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="search-suggestions" id="searchSuggestions"></div>
+    </div>
+  </header>
+
+  <!-- Cart Sidebar -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <h3>Shopping Cart <span id="cart-items-count">(0)</span></h3>
+      <button class="close-cart" id="closeCart"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="cart-body" id="cartBody"></div>
+    <div class="cart-footer" id="cartFooter" style="display:none">
+      <div class="cart-total"><span>Subtotal:</span><strong id="cartTotal">Rs. 0</strong></div>
+      <a href="checkout.html" class="btn btn-primary btn-block">Proceed to Checkout</a>
+      <a href="shop.html" class="btn btn-outline btn-block">Continue Shopping</a>
+    </div>
+  </aside>
+
+  <!-- Page Hero -->
+  <section class="page-hero">
+    <div class="container">
+      <h1>Our Collection</h1>
+      <p>Handcrafted furniture for every room, every style, every budget.</p>
+      <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        <span>/</span>
+        <span>Shop</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Shop Body -->
+  <div class="container">
+    <div class="shop-layout">
+
+      <!-- Filter Sidebar -->
+      <aside class="filter-sidebar">
+
+        <div class="filter-block">
+          <div class="filter-title">
+            Categories <i class="fas fa-chevron-down"></i>
+          </div>
+          <div class="filter-options">
+            <label class="filter-check"><input type="radio" name="cat" data-category="all" checked /> All Furniture <span class="count">12</span></label>
+            <label class="filter-check"><input type="radio" name="cat" data-category="living" /> Living Room <span class="count">4</span></label>
+            <label class="filter-check"><input type="radio" name="cat" data-category="bedroom" /> Bedroom <span class="count">3</span></label>
+            <label class="filter-check"><input type="radio" name="cat" data-category="dining" /> Dining <span class="count">2</span></label>
+            <label class="filter-check"><input type="radio" name="cat" data-category="office" /> Home Office <span class="count">2</span></label>
+            <label class="filter-check"><input type="radio" name="cat" data-category="outdoor" /> Outdoor <span class="count">1</span></label>
+          </div>
+        </div>
+
+        <div class="filter-block">
+          <div class="filter-title">Price Range <i class="fas fa-chevron-down"></i></div>
+          <div style="padding: 8px 0">
+            <div class="price-range-track">
+              <div class="price-range-fill" id="priceFill"></div>
+              <input type="range" id="priceMin" min="0" max="150000" value="0" step="1000" />
+              <input type="range" id="priceMax" min="0" max="150000" value="150000" step="1000" />
+            </div>
+            <div class="price-labels">
+              <span id="priceMinLabel">Rs. 0</span>
+              <span id="priceMaxLabel">Rs. 150,000</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="filter-block">
+          <div class="filter-title">Material <i class="fas fa-chevron-down"></i></div>
+          <div class="filter-options">
+            <label class="filter-check"><input type="checkbox" checked /> Solid Teak <span class="count">6</span></label>
+            <label class="filter-check"><input type="checkbox" checked /> Walnut Wood <span class="count">3</span></label>
+            <label class="filter-check"><input type="checkbox" /> Sheesham <span class="count">4</span></label>
+            <label class="filter-check"><input type="checkbox" /> MDF / Engineered <span class="count">2</span></label>
+            <label class="filter-check"><input type="checkbox" /> Rattan <span class="count">1</span></label>
+          </div>
+        </div>
+
+        <div class="filter-block">
+          <div class="filter-title">Finish Color <i class="fas fa-chevron-down"></i></div>
+          <div class="color-swatches" style="padding: 4px 0">
+            <div class="color-swatch active" style="background:#c8a05a" title="Natural Teak"></div>
+            <div class="color-swatch" style="background:#3d2b1f" title="Dark Walnut"></div>
+            <div class="color-swatch" style="background:#f5f0e8" title="Whitewash"></div>
+            <div class="color-swatch" style="background:#5c4033" title="Mahogany"></div>
+            <div class="color-swatch" style="background:#222" title="Ebony"></div>
+            <div class="color-swatch" style="background:#d4c5b0" title="Oak"></div>
+          </div>
+        </div>
+
+        <div class="filter-block">
+          <div class="filter-title">Rating <i class="fas fa-chevron-down"></i></div>
+          <div class="filter-options">
+            <label class="filter-check"><input type="checkbox" /> <span style="color:#f0b429">★★★★★</span> 5 Stars</label>
+            <label class="filter-check"><input type="checkbox" checked /> <span style="color:#f0b429">★★★★</span>+ 4 Stars</label>
+            <label class="filter-check"><input type="checkbox" /> <span style="color:#f0b429">★★★</span>+ 3 Stars</label>
+          </div>
+        </div>
+
+        <div class="filter-block">
+          <div class="filter-title">Availability <i class="fas fa-chevron-down"></i></div>
+          <div class="filter-options">
+            <label class="filter-check"><input type="checkbox" checked /> In Stock</label>
+            <label class="filter-check"><input type="checkbox" /> On Sale</label>
+            <label class="filter-check"><input type="checkbox" /> New Arrivals</label>
+          </div>
+        </div>
+
+        <button class="btn btn-outline btn-block" style="margin-top:8px" onclick="window.location.href='shop.html'">
+          <i class="fas fa-times"></i> Clear Filters
+        </button>
+
+      </aside>
+
+      <!-- Shop Content -->
+      <div class="shop-content">
+
+        <!-- Toolbar -->
+        <div class="shop-toolbar">
+          <div>
+            <span id="resultsCount" class="results-count">Showing 12 products</span>
+          </div>
+          <div class="toolbar-right">
+            <button class="btn btn-sm btn-outline" id="filterToggle" style="display:none">
+              <i class="fas fa-filter"></i> Filters
+            </button>
+            <select class="sort-select" id="sortSelect">
+              <option value="default">Sort: Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="rating">Top Rated</option>
+              <option value="name">Name: A–Z</option>
+            </select>
+            <div class="view-toggle">
+              <button class="view-btn active" data-view="grid" title="Grid View"><i class="fas fa-th-large"></i></button>
+              <button class="view-btn" data-view="list" title="List View"><i class="fas fa-list"></i></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category Quick Filters -->
+        <div class="product-tabs" style="justify-content:flex-start; margin-bottom:28px; flex-wrap:wrap">
+          <button class="tab-btn active" data-category="all">All</button>
+          <button class="tab-btn" data-category="living">Living Room</button>
+          <button class="tab-btn" data-category="bedroom">Bedroom</button>
+          <button class="tab-btn" data-category="dining">Dining</button>
+          <button class="tab-btn" data-category="office">Office</button>
+          <button class="tab-btn" data-category="outdoor">Outdoor</button>
+        </div>
+
+        <!-- Products Grid -->
+        <div class="shop-products-grid" id="shopGrid">
+          <!-- JS renders products here -->
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination">
+          <button class="page-btn active">1</button>
+          <button class="page-btn">2</button>
+          <button class="page-btn">3</button>
+          <button class="page-btn"><i class="fas fa-chevron-right"></i></button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo"><i class="fas fa-couch"></i> LuxeWood</a>
+        <p>Crafting premium furniture since 2005. Timeless design, expert craftsmanship, built for life.</p>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-pinterest-p"></i></a>
+          <a href="#"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="shop.html">Shop</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Customer Care</h4>
+        <ul>
+          <li><a href="#">Order Tracking</a></li>
+          <li><a href="#">Shipping Policy</a></li>
+          <li><a href="#">Return Policy</a></li>
+          <li><a href="#">Warranty Info</a></li>
+          <li><a href="#">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-contact">
+        <h4>Contact Us</h4>
+        <ul>
+          <li><i class="fas fa-map-marker-alt"></i> 24 Gulberg III, Lahore</li>
+          <li><i class="fas fa-phone"></i> +92 300 1234567</li>
+          <li><i class="fas fa-envelope"></i> hello@luxewood.pk</li>
+          <li><i class="fas fa-clock"></i> Mon–Sat: 10am – 8pm</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p>© 2026 LuxeWood. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="backToTop"><i class="fas fa-arrow-up"></i></button>
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+  <script>
+    // Price range slider UI
+    function updatePriceRange() {
+      const min = parseInt(document.getElementById('priceMin').value);
+      const max = parseInt(document.getElementById('priceMax').value);
+      const fill = document.getElementById('priceFill');
+      const minLabel = document.getElementById('priceMinLabel');
+      const maxLabel = document.getElementById('priceMaxLabel');
+      const pct1 = (min / 150000) * 100;
+      const pct2 = (max / 150000) * 100;
+      if (fill) { fill.style.left = pct1 + '%'; fill.style.width = (pct2 - pct1) + '%'; }
+      if (minLabel) minLabel.textContent = 'Rs. ' + min.toLocaleString();
+      if (maxLabel) maxLabel.textContent = 'Rs. ' + max.toLocaleString();
+    }
+    document.getElementById('priceMin')?.addEventListener('input', updatePriceRange);
+    document.getElementById('priceMax')?.addEventListener('input', updatePriceRange);
+    updatePriceRange();
+
+    // Show filter toggle on mobile
+    if (window.innerWidth <= 1024) {
+      const ft = document.getElementById('filterToggle');
+      if (ft) ft.style.display = 'inline-flex';
+    }
+  </script>
+</body>
+</html>

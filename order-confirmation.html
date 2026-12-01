@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order Confirmed - LuxeWood</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header" id="header" style="position:sticky;top:0;z-index:1000">
+    <div class="container header-inner">
+      <a href="index.html" class="logo"><i class="fas fa-couch"></i> LuxeWood</a>
+      <div style="display:flex;align-items:center;gap:16px;font-size:0.88rem;color:var(--text-light)">
+        <span class="checkout-step-indicator done"><i class="fas fa-check"></i> Cart</span>
+        <i class="fas fa-chevron-right" style="font-size:0.7rem;opacity:0.4"></i>
+        <span class="checkout-step-indicator done"><i class="fas fa-check"></i> Checkout</span>
+        <i class="fas fa-chevron-right" style="font-size:0.7rem;opacity:0.4"></i>
+        <span class="checkout-step-indicator active"><i class="fas fa-check-circle"></i> Confirmation</span>
+      </div>
+      <a href="index.html" style="font-size:0.85rem;color:var(--text-light);display:flex;align-items:center;gap:6px">
+        <i class="fas fa-home"></i> Home
+      </a>
+    </div>
+  </header>
+
+  <div class="container" style="max-width:760px;padding:60px 24px">
+
+    <!-- Success Banner -->
+    <div class="confirm-banner">
+      <div class="confirm-checkmark">
+        <i class="fas fa-check"></i>
+      </div>
+      <h1>Order Placed Successfully!</h1>
+      <p>Thank you for your purchase. We've received your order and will contact you shortly to confirm delivery details.</p>
+    </div>
+
+    <!-- Order Details Card -->
+    <div class="confirm-card" id="confirmCard">
+      <!-- JS renders here -->
+    </div>
+
+    <!-- What Happens Next -->
+    <div class="confirm-steps-card">
+      <h3 style="font-family:var(--font-heading);font-size:1.2rem;color:var(--dark);margin-bottom:24px">What Happens Next?</h3>
+      <div class="confirm-steps">
+        <div class="confirm-step active">
+          <div class="confirm-step-icon"><i class="fas fa-check-circle"></i></div>
+          <div>
+            <strong>Order Confirmed</strong>
+            <p>Your order has been received and is being reviewed.</p>
+          </div>
+        </div>
+        <div class="confirm-step">
+          <div class="confirm-step-icon"><i class="fas fa-phone"></i></div>
+          <div>
+            <strong>Confirmation Call</strong>
+            <p>Our team will call you within 2 hours to confirm your delivery details.</p>
+          </div>
+        </div>
+        <div class="confirm-step">
+          <div class="confirm-step-icon"><i class="fas fa-tools"></i></div>
+          <div>
+            <strong>Manufacturing / Dispatch</strong>
+            <p>Your furniture is prepared and quality-checked before dispatch.</p>
+          </div>
+        </div>
+        <div class="confirm-step">
+          <div class="confirm-step-icon"><i class="fas fa-truck"></i></div>
+          <div>
+            <strong>Delivery & Assembly</strong>
+            <p>Our team delivers and professionally assembles your furniture at no extra cost.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:36px">
+      <a href="shop.html" class="btn btn-primary btn-lg"><i class="fas fa-shopping-bag"></i> Continue Shopping</a>
+      <a href="index.html" class="btn btn-outline btn-lg"><i class="fas fa-home"></i> Back to Home</a>
+    </div>
+
+    <!-- Contact Info -->
+    <div style="text-align:center;margin-top:40px;padding:28px;background:var(--light);border-radius:var(--radius)">
+      <p style="font-size:0.9rem;color:var(--text-light);margin-bottom:12px">Need help with your order?</p>
+      <div style="display:flex;gap:24px;justify-content:center;flex-wrap:wrap">
+        <a href="tel:+923001234567" style="color:var(--primary);font-weight:600;font-size:0.9rem">
+          <i class="fas fa-phone"></i> +92 300 1234567
+        </a>
+        <a href="mailto:orders@luxewood.pk" style="color:var(--primary);font-weight:600;font-size:0.9rem">
+          <i class="fas fa-envelope"></i> orders@luxewood.pk
+        </a>
+        <a href="https://wa.me/923001234567" style="color:var(--success);font-weight:600;font-size:0.9rem">
+          <i class="fab fa-whatsapp"></i> WhatsApp Us
+        </a>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    const order = JSON.parse(localStorage.getItem('luxeOrder'));
+
+    function paymentLabel(method) {
+      const labels = { card:'Debit/Credit Card', jazzcash:'JazzCash', easypaisa:'EasyPaisa', cod:'Cash on Delivery' };
+      const icons  = { card:'fas fa-credit-card', jazzcash:'fas fa-mobile-alt', easypaisa:'fas fa-mobile-alt', cod:'fas fa-money-bill-wave' };
+      return `<i class="${icons[method] || 'fas fa-credit-card'}"></i> ${labels[method] || method}`;
+    }
+
+    if (order) {
+      const card = document.getElementById('confirmCard');
+      card.innerHTML = `
+        <div class="confirm-header">
+          <div>
+            <div style="font-size:0.78rem;color:var(--text-light);text-transform:uppercase;letter-spacing:1px">Order ID</div>
+            <div style="font-size:1.1rem;font-weight:700;color:var(--primary)">${order.id}</div>
+          </div>
+          <div style="text-align:right">
+            <div style="font-size:0.78rem;color:var(--text-light);text-transform:uppercase;letter-spacing:1px">Date</div>
+            <div style="font-size:0.9rem;font-weight:600">${order.date}</div>
+          </div>
+        </div>
+
+        <div class="confirm-grid">
+          <div class="confirm-info-block">
+            <h4><i class="fas fa-user"></i> Customer</h4>
+            <p>${order.name}</p>
+            <p>${order.email}</p>
+            <p>${order.phone}</p>
+          </div>
+          <div class="confirm-info-block">
+            <h4><i class="fas fa-map-marker-alt"></i> Delivery Address</h4>
+            <p>${order.address}</p>
+            <p style="color:var(--primary);font-weight:500">${order.delivery}</p>
+          </div>
+          <div class="confirm-info-block">
+            <h4><i class="fas fa-credit-card"></i> Payment</h4>
+            <p>${paymentLabel(order.paymentMethod)}</p>
+            <p style="color:var(--success);font-weight:600">
+              ${order.paymentMethod === 'cod' ? 'Pay on delivery' : 'Payment confirmed'}
+            </p>
+          </div>
+        </div>
+
+        <div class="confirm-items">
+          <h4 style="font-size:0.9rem;font-weight:600;margin-bottom:14px;color:var(--dark)">Items Ordered</h4>
+          ${order.items.map(item => `
+            <div class="checkout-item">
+              <div class="checkout-item-img">
+                <img src="${item.image}" alt="${item.name}" />
+                <span class="checkout-item-qty">${item.qty}</span>
+              </div>
+              <div class="checkout-item-info">
+                <div class="checkout-item-name">${item.name}</div>
+                <div class="checkout-item-cat">${item.category}</div>
+              </div>
+              <div class="checkout-item-price">Rs. ${(item.price * item.qty).toLocaleString()}</div>
+            </div>`).join('')}
+        </div>
+
+        <div class="confirm-totals">
+          <div class="total-row"><span>Subtotal</span><span>Rs. ${order.subtotal.toLocaleString()}</span></div>
+          ${order.discount ? `<div class="total-row" style="color:var(--success)"><span>Discount</span><span>- Rs. ${order.discount.toLocaleString()}</span></div>` : ''}
+          <div class="total-row"><span>Delivery</span><span>${order.delivery ? 'Rs. ' + order.delivery.toLocaleString() : 'FREE'}</span></div>
+          <div class="total-row grand-total"><span>Total Paid</span><span>Rs. ${order.total.toLocaleString()}</span></div>
+        </div>`;
+    } else {
+      document.getElementById('confirmCard').innerHTML = `
+        <div style="text-align:center;padding:40px;color:var(--text-light)">
+          <i class="fas fa-box-open" style="font-size:3rem;margin-bottom:16px;opacity:0.3;display:block"></i>
+          No recent order found.
+          <br><a href="shop.html" style="color:var(--primary);margin-top:12px;display:inline-block">Go Shopping</a>
+        </div>`;
+    }
+  </script>
+</body>
+</html>

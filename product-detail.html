@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Detail - LuxeWood Premium Furniture</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- Announcement Bar -->
+  <div class="announcement-bar">
+    <p>🚚 Free Delivery on Orders Over Rs. 15,000 &nbsp;|&nbsp; Use Code: <strong>LUXE10</strong> for 10% Off</p>
+    <button class="close-announcement"><i class="fas fa-times"></i></button>
+  </div>
+
+  <!-- Header -->
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo"><i class="fas fa-couch"></i> LuxeWood</a>
+      <nav class="nav" id="nav">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="shop.html" class="nav-link active">Shop</a></li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn search-toggle" title="Search"><i class="fas fa-search"></i></button>
+        <a href="#" class="icon-btn" title="Wishlist"><i class="fas fa-heart"></i><span class="badge" id="wishlist-count">0</span></a>
+        <button class="icon-btn cart-toggle" title="Cart"><i class="fas fa-shopping-cart"></i><span class="badge" id="cart-count">0</span></button>
+        <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+    <div class="search-overlay" id="searchOverlay">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search for furniture, decor…" />
+        <button id="searchBtn"><i class="fas fa-search"></i></button>
+        <button class="close-search" id="closeSearch"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="search-suggestions" id="searchSuggestions"></div>
+    </div>
+  </header>
+
+  <!-- Cart Sidebar -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <h3>Shopping Cart <span id="cart-items-count">(0)</span></h3>
+      <button class="close-cart" id="closeCart"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="cart-body" id="cartBody"></div>
+    <div class="cart-footer" id="cartFooter" style="display:none">
+      <div class="cart-total"><span>Subtotal:</span><strong id="cartTotal">Rs. 0</strong></div>
+      <a href="checkout.html" class="btn btn-primary btn-block">Proceed to Checkout</a>
+      <a href="shop.html" class="btn btn-outline btn-block">Continue Shopping</a>
+    </div>
+  </aside>
+
+  <!-- Breadcrumb -->
+  <div style="background:var(--light); padding: 14px 0; border-bottom: 1px solid var(--border)">
+    <div class="container">
+      <div class="breadcrumb" style="justify-content:flex-start">
+        <a href="index.html">Home</a>
+        <span>/</span>
+        <a href="shop.html">Shop</a>
+        <span>/</span>
+        <span id="breadcrumbName" style="color:var(--primary)">Product</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product Detail (JS renders inside) -->
+  <div class="container">
+    <div id="productDetailContainer"></div>
+  </div>
+
+  <!-- Detail Tabs -->
+  <div class="container">
+    <div class="detail-tabs-section">
+      <div class="detail-tabs">
+        <button class="detail-tab-btn active" data-tab="tab-desc">Description</button>
+        <button class="detail-tab-btn" data-tab="tab-specs">Specifications</button>
+        <button class="detail-tab-btn" data-tab="tab-reviews">Reviews (124)</button>
+        <button class="detail-tab-btn" data-tab="tab-delivery">Delivery & Returns</button>
+      </div>
+
+      <!-- Description Tab -->
+      <div class="detail-tab-content active" id="tab-desc">
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:start">
+          <div>
+            <h3 style="font-family:var(--font-heading); font-size:1.4rem; color:var(--dark); margin-bottom:16px">Craftsmanship That Tells a Story</h3>
+            <p style="color:var(--text); line-height:1.9; margin-bottom:14px; font-size:0.93rem">
+              Each piece in our collection is the result of decades of woodworking tradition. Our master craftsmen — many of whom have been with us for over 20 years — bring an unmatched level of skill and dedication to every joint, every curve, and every surface.
+            </p>
+            <p style="color:var(--text); line-height:1.9; margin-bottom:14px; font-size:0.93rem">
+              We source our timber exclusively from certified forests, ensuring sustainable practices that protect the environment for future generations. The wood is kiln-dried to prevent warping and seasoned for a minimum of 3 months before crafting begins.
+            </p>
+            <p style="color:var(--text); line-height:1.9; font-size:0.93rem">
+              The finishing process involves multiple stages: sanding from 80 grit to 220 grit, applying a base stain, and sealing with a food-safe lacquer that enhances the natural grain while protecting against moisture and daily wear.
+            </p>
+          </div>
+          <div>
+            <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600&h=380&fit=crop" alt="Craftsmanship" style="border-radius:var(--radius); width:100%" />
+          </div>
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:36px">
+          <div style="text-align:center; padding:28px; background:var(--light); border-radius:var(--radius)">
+            <i class="fas fa-leaf" style="font-size:1.8rem; color:var(--primary); margin-bottom:12px; display:block"></i>
+            <h4 style="font-weight:600; margin-bottom:8px">Eco-Certified Wood</h4>
+            <p style="font-size:0.85rem; color:var(--text-light)">FSC-certified timber from managed forests</p>
+          </div>
+          <div style="text-align:center; padding:28px; background:var(--light); border-radius:var(--radius)">
+            <i class="fas fa-hammer" style="font-size:1.8rem; color:var(--primary); margin-bottom:12px; display:block"></i>
+            <h4 style="font-weight:600; margin-bottom:8px">Hand-Built Joints</h4>
+            <p style="font-size:0.85rem; color:var(--text-light)">Mortise-and-tenon joinery for lifetime strength</p>
+          </div>
+          <div style="text-align:center; padding:28px; background:var(--light); border-radius:var(--radius)">
+            <i class="fas fa-paint-brush" style="font-size:1.8rem; color:var(--primary); margin-bottom:12px; display:block"></i>
+            <h4 style="font-weight:600; margin-bottom:8px">Premium Finish</h4>
+            <p style="font-size:0.85rem; color:var(--text-light)">Multi-stage oil-based stain and lacquer seal</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Specs Tab -->
+      <div class="detail-tab-content" id="tab-specs">
+        <table class="spec-table">
+          <tr><td>Material</td><td>Solid Teak Wood (Grade A)</td></tr>
+          <tr><td>Dimensions</td><td>W: 220cm × D: 90cm × H: 85cm</td></tr>
+          <tr><td>Weight</td><td>68 kg</td></tr>
+          <tr><td>Seating Capacity</td><td>3 persons (sofa) / varies by product</td></tr>
+          <tr><td>Upholstery</td><td>Premium Velvet Fabric — Moisture Resistant</td></tr>
+          <tr><td>Frame</td><td>Kiln-dried Solid Teak with Mortise-Tenon Joints</td></tr>
+          <tr><td>Legs</td><td>Solid Teak — Natural Finish</td></tr>
+          <tr><td>Cushion Fill</td><td>High-Density Foam (Density: 36 kg/m³)</td></tr>
+          <tr><td>Finish</td><td>Natural Teak / Dark Walnut / Whitewash (Choose)</td></tr>
+          <tr><td>Assembly Required</td><td>Minimal — Free professional assembly included</td></tr>
+          <tr><td>Warranty</td><td>5 Years on Frame, 2 Years on Upholstery</td></tr>
+          <tr><td>Care Instructions</td><td>Wipe with dry cloth; avoid direct sunlight</td></tr>
+          <tr><td>Origin</td><td>Made in Pakistan 🇵🇰</td></tr>
+          <tr><td>SKU</td><td>LW-0001</td></tr>
+        </table>
+      </div>
+
+      <!-- Reviews Tab -->
+      <div class="detail-tab-content" id="tab-reviews" id="reviews">
+        <!-- Rating Summary -->
+        <div style="display:grid; grid-template-columns:200px 1fr; gap:40px; margin-bottom:40px; align-items:center">
+          <div style="text-align:center; background:var(--light); padding:30px; border-radius:var(--radius)">
+            <div style="font-size:3.5rem; font-weight:700; font-family:var(--font-heading); color:var(--dark)">4.8</div>
+            <div style="color:#f0b429; font-size:1.2rem; margin:8px 0">★★★★★</div>
+            <div style="font-size:0.85rem; color:var(--text-light)">Based on 124 reviews</div>
+          </div>
+          <div>
+            <div style="display:flex; flex-direction:column; gap:8px">
+              <div style="display:flex; align-items:center; gap:12px">
+                <span style="font-size:0.85rem; width:40px">5 ★</span>
+                <div style="flex:1; height:8px; background:var(--border); border-radius:4px; overflow:hidden"><div style="width:78%; height:100%; background:#f0b429; border-radius:4px"></div></div>
+                <span style="font-size:0.82rem; color:var(--text-light)">78%</span>
+              </div>
+              <div style="display:flex; align-items:center; gap:12px">
+                <span style="font-size:0.85rem; width:40px">4 ★</span>
+                <div style="flex:1; height:8px; background:var(--border); border-radius:4px; overflow:hidden"><div style="width:16%; height:100%; background:#f0b429; border-radius:4px"></div></div>
+                <span style="font-size:0.82rem; color:var(--text-light)">16%</span>
+              </div>
+              <div style="display:flex; align-items:center; gap:12px">
+                <span style="font-size:0.85rem; width:40px">3 ★</span>
+                <div style="flex:1; height:8px; background:var(--border); border-radius:4px; overflow:hidden"><div style="width:4%; height:100%; background:#f0b429; border-radius:4px"></div></div>
+                <span style="font-size:0.82rem; color:var(--text-light)">4%</span>
+              </div>
+              <div style="display:flex; align-items:center; gap:12px">
+                <span style="font-size:0.85rem; width:40px">2 ★</span>
+                <div style="flex:1; height:8px; background:var(--border); border-radius:4px; overflow:hidden"><div style="width:1%; height:100%; background:#f0b429; border-radius:4px"></div></div>
+                <span style="font-size:0.82rem; color:var(--text-light)">1%</span>
+              </div>
+              <div style="display:flex; align-items:center; gap:12px">
+                <span style="font-size:0.85rem; width:40px">1 ★</span>
+                <div style="flex:1; height:8px; background:var(--border); border-radius:4px; overflow:hidden"><div style="width:1%; height:100%; background:#f0b429; border-radius:4px"></div></div>
+                <span style="font-size:0.82rem; color:var(--text-light)">1%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Individual Reviews -->
+        <div class="review-item">
+          <div class="review-header">
+            <img src="https://i.pravatar.cc/44?img=1" alt="Ayesha" />
+            <div>
+              <strong>Ayesha Khan</strong>
+              <div class="stars" style="color:#f0b429; font-size:0.85rem">★★★★★</div>
+              <small>November 2026 — Verified Purchase</small>
+            </div>
+          </div>
+          <p class="review-text">Absolutely love this sofa! The quality is outstanding — solid frame, beautiful finish, and the velvet fabric feels incredibly luxurious. Delivery was on time and the assembly team was professional. Would definitely order again.</p>
+        </div>
+        <div class="review-item">
+          <div class="review-header">
+            <img src="https://i.pravatar.cc/44?img=5" alt="Bilal" />
+            <div>
+              <strong>Bilal Ahmed</strong>
+              <div class="stars" style="color:#f0b429; font-size:0.85rem">★★★★★</div>
+              <small>October 2026 — Verified Purchase</small>
+            </div>
+          </div>
+          <p class="review-text">We got this for our new home and it has completely transformed the living room. The dark walnut finish is exactly as shown in the pictures — rich, deep, and stunning. Worth every rupee.</p>
+        </div>
+        <div class="review-item">
+          <div class="review-header">
+            <img src="https://i.pravatar.cc/44?img=9" alt="Sara" />
+            <div>
+              <strong>Sara Malik</strong>
+              <div class="stars" style="color:#f0b429; font-size:0.85rem">★★★★☆</div>
+              <small>September 2026 — Verified Purchase</small>
+            </div>
+          </div>
+          <p class="review-text">Very happy with the purchase. The only minor issue was a slight delay in delivery but the customer support team kept me updated throughout. The furniture itself is flawless.</p>
+        </div>
+
+        <!-- Write Review Form -->
+        <div style="margin-top:40px; padding:32px; background:var(--light); border-radius:var(--radius)">
+          <h4 style="font-family:var(--font-heading); font-size:1.3rem; margin-bottom:20px">Write a Review</h4>
+          <form onsubmit="event.preventDefault(); this.innerHTML='<div style=\'color:var(--success);font-size:1rem;padding:16px\'><i class=\'fas fa-check-circle\'></i> Thank you! Your review has been submitted.</div>'">
+            <div class="form-row">
+              <div class="form-group"><label>Your Name</label><input type="text" placeholder="Enter your name" required /></div>
+              <div class="form-group"><label>Email</label><input type="email" placeholder="your@email.com" required /></div>
+            </div>
+            <div class="form-group">
+              <label>Rating</label>
+              <div style="display:flex; gap:8px; font-size:1.5rem; color:#f0b429; cursor:pointer; margin-top:4px" id="starPicker">
+                <span onclick="setRating(1)">★</span><span onclick="setRating(2)">★</span>
+                <span onclick="setRating(3)">★</span><span onclick="setRating(4)">★</span>
+                <span onclick="setRating(5)">★</span>
+              </div>
+            </div>
+            <div class="form-group"><label>Review Title</label><input type="text" placeholder="Summarize your experience" required /></div>
+            <div class="form-group"><label>Your Review</label><textarea rows="4" placeholder="Tell others about your experience with this product…" required></textarea></div>
+            <button type="submit" class="btn btn-primary">Submit Review</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Delivery Tab -->
+      <div class="detail-tab-content" id="tab-delivery">
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:40px">
+          <div>
+            <h3 style="font-family:var(--font-heading); font-size:1.3rem; color:var(--dark); margin-bottom:20px"><i class="fas fa-truck" style="color:var(--primary)"></i> &nbsp;Delivery Information</h3>
+            <ul style="display:flex; flex-direction:column; gap:14px">
+              <li style="display:flex; gap:12px; align-items:flex-start; font-size:0.92rem">
+                <i class="fas fa-check-circle" style="color:var(--success); margin-top:3px"></i>
+                <div><strong>Free Delivery</strong> on orders above Rs. 15,000 (all major cities)</div>
+              </li>
+              <li style="display:flex; gap:12px; align-items:flex-start; font-size:0.92rem">
+                <i class="fas fa-check-circle" style="color:var(--success); margin-top:3px"></i>
+                <div><strong>Standard Delivery:</strong> 5–7 business days</div>
+              </li>
+              <li style="display:flex; gap:12px; align-items:flex-start; font-size:0.92rem">
+                <i class="fas fa-check-circle" style="color:var(--success); margin-top:3px"></i>
+                <div><strong>Express Delivery:</strong> 2–3 business days (Rs. 2,500 extra)</div>
+              </li>
+              <li style="display:flex; gap:12px; align-items:flex-start; font-size:0.92rem">
+                <i class="fas fa-check-circle" style="color:var(--success); margin-top:3px"></i>
+                <div><strong>Free Professional Assembly</strong> included with every order</div>
+              </li>
+              <li style="display:flex; gap:12px; align-items:flex-start; font-size:0.92rem">
+                <i class="fas fa-check-circle" style="color:var(--success); margin-top:3px"></i>
+                <div>Delivery available across Pakistan: Lahore, Karachi, Islamabad, Rawalpindi, Faisalabad, and more</div>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h3 style="font-family:var(--font-heading); font-size:1.3rem; color:var(--dark); margin-bottom:20px"><i class="fas fa-undo-alt" style="color:var(--primary)"></i> &nbsp;Returns Policy</h3>
+            <ul style="display:flex; flex-direction:column; gap:14px">
+              <li style="display:flex; gap:12px; align-items:flex-start; font-size:0.92rem">
+                <i class="fas fa-check-circle" style="color:var(--success); margin-top:3px"></i>
+                <div><strong>30-Day Returns:</strong> Return within 30 days for a full refund</div>
+              </li>
+              <li style="display:flex; gap:12px; align-items:flex-start; font-size:0.92rem">
+                <i class="fas fa-check-circle" style="color:var(--success); margin-top:3px"></i>
+                <div>Items must be in original condition and packaging</div>
+              </li>
+              <li style="display:flex; gap:12px; align-items:flex-start; font-size:0.92rem">
+                <i class="fas fa-check-circle" style="color:var(--success); margin-top:3px"></i>
+                <div>Free pickup for defective or damaged items</div>
+              </li>
+              <li style="display:flex; gap:12px; align-items:flex-start; font-size:0.92rem">
+                <i class="fas fa-check-circle" style="color:var(--success); margin-top:3px"></i>
+                <div>Refunds processed within 5–7 business days</div>
+              </li>
+              <li style="display:flex; gap:12px; align-items:flex-start; font-size:0.92rem">
+                <i class="fas fa-check-circle" style="color:var(--success); margin-top:3px"></i>
+                <div><strong>5-Year Structural Warranty</strong> on all solid wood furniture</div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Related Products -->
+  <section class="section bg-light">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">You May Also Like</span>
+        <h2>Related <span>Products</span></h2>
+      </div>
+      <div class="products-grid" id="relatedProducts"></div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo"><i class="fas fa-couch"></i> LuxeWood</a>
+        <p>Crafting premium furniture since 2005. Timeless design, expert craftsmanship, built for life.</p>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-pinterest-p"></i></a>
+          <a href="#"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="shop.html">Shop</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Customer Care</h4>
+        <ul>
+          <li><a href="#">Order Tracking</a></li>
+          <li><a href="#">Shipping Policy</a></li>
+          <li><a href="#">Return Policy</a></li>
+          <li><a href="#">Warranty Info</a></li>
+        </ul>
+      </div>
+      <div class="footer-contact">
+        <h4>Contact Us</h4>
+        <ul>
+          <li><i class="fas fa-map-marker-alt"></i> 24 Gulberg III, Lahore</li>
+          <li><i class="fas fa-phone"></i> +92 300 1234567</li>
+          <li><i class="fas fa-envelope"></i> hello@luxewood.pk</li>
+          <li><i class="fas fa-clock"></i> Mon–Sat: 10am – 8pm</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p>© 2026 LuxeWood. All rights reserved.</p>
+        <div class="footer-legal"><a href="#">Privacy Policy</a><a href="#">Terms of Service</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="backToTop"><i class="fas fa-arrow-up"></i></button>
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+  <script>
+    // Update breadcrumb name from product
+    document.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      const id = parseInt(params.get('id')) || 1;
+      const p = products?.find(x => x.id === id);
+      if (p) document.getElementById('breadcrumbName').textContent = p.name;
+    });
+
+    function setRating(n) {
+      const stars = document.querySelectorAll('#starPicker span');
+      stars.forEach((s, i) => { s.style.opacity = i < n ? '1' : '0.3'; });
+    }
+  </script>
+</body>
+</html>
